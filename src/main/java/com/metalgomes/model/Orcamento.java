@@ -25,6 +25,9 @@ public class Orcamento extends PanacheEntityBase {
     @Column(name = "tipo_servico", nullable = false)
     public String tipoServico;
 
+    @Column(name = "comprimento", nullable = false)
+    public String comprimento;
+
     @Column(length = 2000)
     public String observacoes;
 

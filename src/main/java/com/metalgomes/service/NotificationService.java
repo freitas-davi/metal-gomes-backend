@@ -42,13 +42,19 @@ public class NotificationService {
                     Cliente: %s
                     Contato: %s
                     Serviço: %s
+                    Comprimento: %s
                     Observações: %s
 
                     Acesse o painel admin para responder.
                     """,
-                    o.nomeCliente, o.numeroCliente, o.tipoServico,
-                    o.observacoes != null ? o.observacoes : "Nenhuma");
-
+                    o.nomeCliente,
+                    o.numeroCliente,
+                    o.tipoServico,
+                    o.comprimento,
+                    o.observacoes != null
+                            ? o.observacoes
+                            : "Nenhuma"
+            );
             mailer.send(Mail.withText(adminEmail, "Novo Orçamento - " + o.tipoServico, corpo));
         } catch (Exception e) {
             LOG.errorf("Falha ao enviar email ao dono [orcamento=%s]: %s", o.id, e.getMessage());
@@ -63,13 +69,19 @@ public class NotificationService {
                     👤 Cliente: %s
                     📱 Contato: %s
                     🛠️ Serviço: %s
+                    📏 Comprimento: %s
                     📝 Obs: %s
 
                     Acesse o painel para responder.
                     """,
-                    o.nomeCliente, o.numeroCliente, o.tipoServico,
-                    o.observacoes != null ? o.observacoes : "—");
-
+                    o.nomeCliente,
+                    o.numeroCliente,
+                    o.tipoServico,
+                    o.comprimento,
+                    o.observacoes != null
+                            ? o.observacoes
+                            : "—"
+            );
             whatsAppClient.sendText(whatsAppInstance, new WhatsAppMessageRequest(adminWhatsApp, mensagem));
         } catch (Exception e) {
             LOG.errorf("Falha ao enviar WhatsApp ao dono [orcamento=%s]: %s", o.id, e.getMessage());

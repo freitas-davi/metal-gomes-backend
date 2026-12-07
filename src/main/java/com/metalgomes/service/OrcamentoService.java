@@ -28,6 +28,7 @@ public class OrcamentoService {
         orcamento.nomeCliente = request.nomeCliente;
         orcamento.numeroCliente = request.numeroCliente;
         orcamento.tipoServico = request.tipoServico;
+        orcamento.comprimento = request.comprimento;
         orcamento.observacoes = request.observacoes;
         orcamento.persist();
 
