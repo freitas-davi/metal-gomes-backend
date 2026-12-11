@@ -48,3 +48,6 @@ nb-configuration.xml
 *.pem
 src/main/resources/META-INF/resources/privateKey.pem
 src/main/resources/META-INF/resources/publicKey.pem
+
+# Imagens de portfólio em dev local (em prod ficam no volume persistente)
+/portfolio-imagens/

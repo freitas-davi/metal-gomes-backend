@@ -30,9 +30,11 @@ public class AdminFilter implements ContainerRequestFilter {
     @Override
     public void filter(ContainerRequestContext ctx) {
         String path = ctx.getUriInfo().getPath();
+        boolean isGet = ctx.getMethod().equals("GET");
 
         boolean isPublic = PUBLIC_PATHS.stream().anyMatch(path::startsWith)
-                || path.startsWith("/orcamentos") && ctx.getMethod().equals("POST");
+                || path.startsWith("/orcamentos") && ctx.getMethod().equals("POST")
+                || path.startsWith("/portfolio") && isGet;
 
         if (isPublic) return;
 
