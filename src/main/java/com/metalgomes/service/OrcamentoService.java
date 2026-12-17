@@ -5,6 +5,7 @@ import com.metalgomes.dto.RespostaRequest;
 import com.metalgomes.dto.SolicitacaoRequest;
 import com.metalgomes.model.Orcamento;
 import com.metalgomes.model.OrcamentoStatus;
+import com.metalgomes.model.TelefoneUtils;
 import io.quarkus.panache.common.Sort;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -26,7 +27,7 @@ public class OrcamentoService {
     public OrcamentoResponse criar(SolicitacaoRequest request) {
         Orcamento orcamento = new Orcamento();
         orcamento.nomeCliente = request.nomeCliente;
-        orcamento.numeroCliente = request.numeroCliente;
+        orcamento.numeroCliente = TelefoneUtils.normalizar(request.numeroCliente);
         orcamento.tipoServico = request.tipoServico;
         orcamento.comprimento = request.comprimento;
         orcamento.observacoes = request.observacoes;

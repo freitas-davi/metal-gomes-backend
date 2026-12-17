@@ -25,9 +25,15 @@ public class OrcamentoResource {
 
     @POST
     public Response criar(@Valid SolicitacaoRequest request) {
-        return Response.status(Response.Status.CREATED)
-                .entity(orcamentoService.criar(request))
-                .build();
+        try {
+            return Response.status(Response.Status.CREATED)
+                    .entity(orcamentoService.criar(request))
+                    .build();
+        } catch (IllegalArgumentException e) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(new ErroResponse(e.getMessage()))
+                    .build();
+        }
     }
 
     @GET
@@ -48,4 +54,6 @@ public class OrcamentoResource {
                                        @Valid RespostaRequest request) {
         return orcamentoService.responder(id, request);
     }
+
+    public record ErroResponse(String message) {}
 }
